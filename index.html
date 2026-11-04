@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf7fc">
+<title>LifeOS – Your Life, Organized</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="#dashboard">
+    <span class="brand-mark">✦</span>LifeOS<span class="brand-dot">.</span>
+  </a>
+
+  <p class="menu-label" data-i18n="menu">ЦЭС</p>
+
+  <nav class="main-nav">
+    <a class="nav-link active" href="#dashboard">⌂ <span data-i18n="dashboard">Нүүр хуудас</span></a>
+    <a class="nav-link" href="#calendar">▦ <span data-i18n="calendar">Календарь</span></a>
+    <a class="nav-link" href="#planner">▤ <span data-i18n="planner">Өдрийн төлөвлөгөө</span></a>
+    <a class="nav-link" href="#habits">♧ <span data-i18n="habits">Дадал зуршил</span></a>
+    <a class="nav-link" href="#mood">☾ <span data-i18n="mood">Сэтгэл хөдлөлийн тэмдэглэл</span></a>
+    <a class="nav-link" href="#goals">◎ <span data-i18n="goals">Миний зорилго</span></a>
+  </nav>
+
+  <div class="sidebar-note">
+    <b>✧</b>
+    <strong data-i18n="sidebarQuote">Таны амьдрал, таны хэмнэл.</strong>
+    <small>Made with love ♡</small>
+  </div>
+</aside>
+
+<main class="main-content" id="dashboard">
+
+<header class="topbar">
+  <div>
+    <p class="eyebrow" data-i18n="personalSpace">ТАНЫ ХУВИЙН ОРОН ЗАЙ</p>
+    <p class="date-line" id="todayDate"></p>
+    <h1 data-i18n="greeting">Сайн уу! Өнөөдрийг үр бүтээлтэй өнгөрүүлье. ✦</h1>
+    <p class="subtitle" data-i18n="subtitle">Жижиг алхам бүр том өөрчлөлтийн эхлэл.</p>
+  </div>
+
+  <div class="top-actions">
+    <select id="languageSelect" class="language-select">
+      <option value="mn">🇲🇳 Монгол</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="ko">🇰🇷 한국어</option>
+    </select>
+    <div class="avatar">E</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <p class="hero-kicker" data-i18n="heroKicker">WELCOME TO YOUR PERSONAL SPACE</p>
+    <h2 data-i18n="heroTitle">Өөрийн амьдралаа нэг өдрөөр, нэг алхмаар цэгцэлье.</h2>
+    <p data-i18n="heroText">Төлөвлө. Хэрэгжүүл. Өөртөө цаг гарга.</p>
+  </div>
+  <span class="hero-decoration">✧</span>
+</section>
+
+<section class="stats-grid">
+
+  <article class="stat-card">
+    <span class="stat-icon lavender">▤</span>
+    <p data-i18n="todayTasks">Өнөөдрийн ажлууд</p>
+    <strong id="taskCount">0</strong>
+    <small data-i18n="tasksAdded">Төлөвлөсөн ажил</small>
+  </article>
+
+  <article class="stat-card">
+    <span class="stat-icon pink">♧</span>
+    <p data-i18n="habitsDone">Биелүүлсэн дадал</p>
+    <strong id="habitCount">0/5</strong>
+    <small data-i18n="habitsToday">Өнөөдрийн дадал</small>
+  </article>
+
+  <article class="stat-card">
+    <span class="stat-icon peach">◎</span>
+    <p data-i18n="dailyProgress">Өдрийн ахиц</p>
+    <strong id="progress">0%</strong>
+    <small data-i18n="keepGoing">Алхам алхмаар урагшилна</small>
+  </article>
+
+</section>
+
+<section class="main-grid">
+
+<article class="panel calendar-panel" id="calendar">
+
+  <div class="panel-heading">
+    <div>
+      <p class="section-kicker" data-i18n="yourSchedule">ТАНЫ ХУВААРЬ</p>
+      <h2>▦ <span data-i18n="myCalendar">Миний календарь</span></h2>
+      <p class="muted" data-i18n="calendarHint">
+        Өдрөө сонгоод тухайн өдрийн хуваариа хараарай.
+      </p>
+    </div>
+    <span class="heading-orb">↗</span>
+  </div>
+
+  <div class="calendar-toolbar">
+    <button class="icon-button" id="prevMonth">‹</button>
+    <h3 id="currentMonth"></h3>
+    <button class="icon-button" id="nextMonth">›</button>
+  </div>
+
+  <div class="calendar-grid" id="calendarGrid"></div>
+
+  <div class="selected-date-card">
+    <div>
+      <p class="section-kicker" data-i18n="selectedDate">СОНГОСОН ӨДӨР</p>
+      <h3 id="selectedDate"></h3>
+    </div>
+    <span class="selected-sparkle">✧</span>
+  </div>
+
+  <div class="schedule-area">
+    <div class="schedule-title-row">
+      <h3 data-i18n="scheduleForDay">Тухайн өдрийн хуваарь</h3>
+      <span id="scheduleDayTag" class="schedule-tag"></span>
+    </div>
+    <ul id="scheduleList" class="schedule-list"></ul>
+  </div>
+
+</article>
+
+<div class="right-column">
+
+<article class="panel" id="planner">
+
+  <div class="panel-heading compact">
+    <div>
+      <p class="section-kicker" data-i18n="stayOrganized">ЭМХ ЦЭГЦТЭЙ БАЙЯ</p>
+      <h2>▤ <span data-i18n="planner">Өдрийн төлөвлөгөө</span></h2>
+    </div>
+    <span class="heading-orb">↗</span>
+  </div>
+
+  <p class="muted" id="taskDateLabel"></p>
+
+  <form class="add-row" id="taskForm">
+    <input id="taskInput" maxlength="100"
+      data-i18n-placeholder="taskPlaceholder"
+      placeholder="Шинэ ажил нэмэх...">
+    <button class="add-button" type="submit">+</button>
+  </form>
+
+  <ul class="task-list" id="taskList"></ul>
+  <p class="empty-state" id="taskEmpty" data-i18n="noTasks">
+    Одоогоор ажил нэмээгүй байна.
+  </p>
+
+</article>
+
+<article class="panel" id="habits">
+
+  <div class="panel-heading compact">
+    <div>
+      <p class="section-kicker" data-i18n="buildConsistency">ТОГТМОЛ БАЙДЛЫГ БҮРДҮҮЛ</p>
+      <h2>♧ <span data-i18n="habits">Дадал зуршил</span></h2>
+    </div>
+    <span class="heading-orb">↗</span>
+  </div>
+
+  <div class="habit-progress">
+    <span id="habitProgressBar"></span>
+  </div>
+
+  <ul class="habit-list" id="habitList">
+    <li>
+      <label><input type="checkbox" value="water">
+        <span data-i18n="water">Ус хангалттай уух</span>
+      </label>
+      <span>💧</span>
+    </li>
+
+    <li>
+      <label><input type="checkbox" value="exercise">
+        <span data-i18n="exercise">Дасгал хөдөлгөөн</span>
+      </label>
+      <span>🏃</span>
+    </li>
+
+    <li>
+      <label><input type="checkbox" value="reading">
+        <span data-i18n="reading">Ном унших</span>
+      </label>
+      <span>📖</span>
+    </li>
+
+    <li>
+      <label><input type="checkbox" value="study">
+        <span data-i18n="study">Хичээлээ давтах</span>
+      </label>
+      <span>✏️</span>
+    </li>
+
+    <li>
+      <label><input type="checkbox" value="sleep">
+        <span data-i18n="sleep">Эрт унтах</span>
+      </label>
+      <span>🌙</span>
+    </li>
+  </ul>
+
+</article>
+
+<article class="panel" id="mood">
+
+  <div class="panel-heading compact">
+    <div>
+      <p class="section-kicker" data-i18n="wellbeing">ӨӨРИЙГӨӨ АНХАРАХ</p>
+      <h2>☾ <span data-i18n="mood">Сэтгэл хөдлөлийн тэмдэглэл</span></h2>
+    </div>
+  </div>
+
+  <p class="muted" data-i18n="moodQuestion">
+    Өнөөдөр сэтгэл санаа ямар байна вэ?
+  </p>
+
+  <select id="moodSelect" class="full-select">
+    <option value="" data-i18n="chooseMood">Сэтгэл санаагаа сонгоно уу</option>
+    <option value="happy">😊 Баяртай</option>
+    <option value="calm">😌 Тайван</option>
+    <option value="loved">🥰 Хайр мэдэрсэн</option>
+    <option value="tired">😴 Ядарсан</option>
+    <option value="sad">😔 Гунигтай</option>
+    <option value="stressed">😤 Стресстэй</option>
+  </select>
+
+  <p class="saved-message" id="moodSaved"></p>
+
+</article>
+
+<article class="panel" id="goals">
+
+  <div class="panel-heading compact">
+    <div>
+      <p class="section-kicker" data-i18n="dreamBig">ТОМООР МӨРӨӨД</p>
+      <h2>◎ <span data-i18n="goals">Миний зорилго</span></h2>
+    </div>
+  </div>
+
+  <p class="muted" data-i18n="goalHint">
+    Том зорилгоо жижиг алхам болгоорой.
+  </p>
+
+  <form class="add-row" id="goalForm">
+    <input id="goalInput" maxlength="100"
+      data-i18n-placeholder="goalPlaceholder"
+      placeholder="Зорилгоо бичнэ үү...">
+    <button class="add-button" type="submit">+</button>
+  </form>
+
+  <ul class="task-list" id="goalList"></ul>
+  <p class="empty-state" id="goalEmpty" data-i18n="noGoals">
+    Зорилгоо энд нэмээрэй.
+  </p>
+
+</article>
+
+</div>
+</section>
+
+<footer>
+  Made with ♡ | LifeOS –
+  <span data-i18n="footer">Таны амьдрал, таны хэмнэл</span>
+</footer>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
