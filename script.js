@@ -5,6 +5,31 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
+// Calendar UI polish: responsive form, plan cards, and a friendly empty state.
+(function addCalendarUIStyles() {
+    const style = document.createElement("style");
+    style.textContent = `
+        #calendarPlanForm { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 16px; align-items:stretch; }
+        #calendarPlanForm input { min-width:0; box-sizing:border-box; border:1px solid #eadcf3; border-radius:12px; padding:12px 14px; background:#fff; color:#44364f; font:inherit; outline:none; transition:border-color .2s, box-shadow .2s; }
+        #calendarPlanForm input:focus { border-color:#b58ad0; box-shadow:0 0 0 3px rgba(181,138,208,.14); }
+        #calendarPlanTime { flex:0 0 130px; }
+        #calendarPlanName { flex:1 1 180px; }
+        #calendarPlanForm button[type="submit"] { border:0; border-radius:12px; padding:0 18px; background:linear-gradient(135deg,#a77ac5,#c39ad8); color:white; font-weight:700; cursor:pointer; transition:transform .15s, opacity .15s; }
+        #calendarPlanForm button[type="submit"]:hover { transform:translateY(-1px); opacity:.92; }
+        .schedule-empty-state { list-style:none; margin:8px 0 0; padding:28px 18px; border:1px dashed #e7d8ef; border-radius:18px; background:linear-gradient(135deg,#fbf7ff,#fff8fb); text-align:center; color:#85738f; }
+        .schedule-empty-icon { width:46px; height:46px; display:grid; place-items:center; margin:0 auto 10px; border-radius:15px; background:#f2e7fb; color:#a57ac4; font-size:22px; }
+        .schedule-empty-state strong { display:block; color:#5b456d; font-size:15px; margin-bottom:6px; }
+        .schedule-empty-state p { margin:0; font-size:13px; line-height:1.6; }
+        .schedule-item { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0; padding:12px 14px; border:1px solid #eee3f4; border-radius:14px; background:#fff; }
+        .schedule-time { min-width:75px; color:#a17abd; font-weight:700; }
+        .schedule-description { flex:1; min-width:120px; color:#4f425b; overflow-wrap:anywhere; }
+        .schedule-item button { border:1px solid #eadcf3; border-radius:9px; padding:7px 10px; background:#faf6ff; color:#8d69aa; cursor:pointer; font:inherit; font-size:12px; }
+        .schedule-item button.delete-button { color:#c16c91; background:#fff5f8; border-color:#f2dce6; }
+        @media(max-width:500px) { #calendarPlanTime { flex:1 1 100%; } #calendarPlanForm button[type="submit"] { min-height:42px; } .schedule-item { gap:7px; } }
+    `;
+    document.head.appendChild(style);
+})();
+
 // ================================
 // LANGUAGE TRANSLATIONS
 // ================================
@@ -363,8 +388,6 @@ function renderCalendar() {
         grid.appendChild(button);
     }
 }
-
-
 // ================================
 // SELECTED DAY CALENDAR PLANS
 // ================================
@@ -744,7 +767,6 @@ $("#taskForm").addEventListener("submit", event => {
     renderTasks();
     updateStats();
 });
-
 // ================================
 // HABIT TRACKER
 // ================================
