@@ -1,3 +1,4 @@
+
 // ================================
 // LIFEOS - PERSONAL LIFE DASHBOARD
 // ================================
@@ -5,30 +6,156 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-// Calendar UI polish: responsive form, plan cards, and a friendly empty state.
+// Calendar UI styles
 (function addCalendarUIStyles() {
     const style = document.createElement("style");
     style.textContent = `
-        #calendarPlanForm { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 16px; align-items:stretch; }
-        #calendarPlanForm input { min-width:0; box-sizing:border-box; border:1px solid #eadcf3; border-radius:12px; padding:12px 14px; background:#fff; color:#44364f; font:inherit; outline:none; transition:border-color .2s, box-shadow .2s; }
-        #calendarPlanForm input:focus { border-color:#b58ad0; box-shadow:0 0 0 3px rgba(181,138,208,.14); }
-        #calendarPlanTime { flex:0 0 130px; }
-        #calendarPlanName { flex:1 1 180px; }
-        #calendarPlanForm button[type="submit"] { border:0; border-radius:12px; padding:0 18px; background:linear-gradient(135deg,#a77ac5,#c39ad8); color:white; font-weight:700; cursor:pointer; transition:transform .15s, opacity .15s; }
-        #calendarPlanForm button[type="submit"]:hover { transform:translateY(-1px); opacity:.92; }
-        .schedule-empty-state { list-style:none; margin:8px 0 0; padding:28px 18px; border:1px dashed #e7d8ef; border-radius:18px; background:linear-gradient(135deg,#fbf7ff,#fff8fb); text-align:center; color:#85738f; }
-        .schedule-empty-icon { width:46px; height:46px; display:grid; place-items:center; margin:0 auto 10px; border-radius:15px; background:#f2e7fb; color:#a57ac4; font-size:22px; }
-        .schedule-empty-state strong { display:block; color:#5b456d; font-size:15px; margin-bottom:6px; }
-        .schedule-empty-state p { margin:0; font-size:13px; line-height:1.6; }
-        .schedule-item { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:8px 0; padding:12px 14px; border:1px solid #eee3f4; border-radius:14px; background:#fff; }
-        .schedule-time { min-width:75px; color:#a17abd; font-weight:700; }
-        .schedule-description { flex:1; min-width:120px; color:#4f425b; overflow-wrap:anywhere; }
-        .schedule-item button { border:1px solid #eadcf3; border-radius:9px; padding:7px 10px; background:#faf6ff; color:#8d69aa; cursor:pointer; font:inherit; font-size:12px; }
-        .schedule-item button.delete-button { color:#c16c91; background:#fff5f8; border-color:#f2dce6; }
-        @media(max-width:500px) { #calendarPlanTime { flex:1 1 100%; } #calendarPlanForm button[type="submit"] { min-height:42px; } .schedule-item { gap:7px; } }
+        #calendarPlanForm {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0 16px;
+            align-items: stretch;
+        }
+
+        #calendarPlanForm input {
+            min-width: 0;
+            box-sizing: border-box;
+            border: 1px solid #eadcf3;
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #fff;
+            color: #44364f;
+            font: inherit;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        #calendarPlanForm input:focus {
+            border-color: #b58ad0;
+            box-shadow: 0 0 0 3px rgba(181,138,208,.14);
+        }
+
+        #calendarPlanTime {
+            flex: 0 0 130px;
+        }
+
+        #calendarPlanName {
+            flex: 1 1 180px;
+        }
+
+        #calendarPlanForm button[type="submit"] {
+            border: 0;
+            border-radius: 12px;
+            padding: 0 18px;
+            background: linear-gradient(135deg,#a77ac5,#c39ad8);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .15s, opacity .15s;
+        }
+
+        #calendarPlanForm button[type="submit"]:hover {
+            transform: translateY(-1px);
+            opacity: .92;
+        }
+
+        .schedule-empty-state {
+            list-style: none;
+            margin: 8px 0 0;
+            padding: 28px 18px;
+            border: 1px dashed #e7d8ef;
+            border-radius: 18px;
+            background: linear-gradient(135deg,#fbf7ff,#fff8fb);
+            text-align: center;
+            color: #85738f;
+        }
+
+        .schedule-empty-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 10px;
+            border-radius: 15px;
+            background: #f2e7fb;
+            color: #a57ac4;
+            font-size: 22px;
+        }
+
+        .schedule-empty-state strong {
+            display: block;
+            color: #5b456d;
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .schedule-empty-state p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 8px 0;
+            padding: 12px 14px;
+            border: 1px solid #eee3f4;
+            border-radius: 14px;
+            background: #fff;
+        }
+
+        .schedule-time {
+            min-width: 75px;
+            color: #a17abd;
+            font-weight: 700;
+        }
+
+        .schedule-description {
+            flex: 1;
+            min-width: 120px;
+            color: #4f425b;
+            overflow-wrap: anywhere;
+        }
+
+        .schedule-item button {
+            border: 1px solid #eadcf3;
+            border-radius: 9px;
+            padding: 7px 10px;
+            background: #faf6ff;
+            color: #8d69aa;
+            cursor: pointer;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .schedule-item button.delete-button {
+            color: #c16c91;
+            background: #fff5f8;
+            border-color: #f2dce6;
+        }
+
+        @media(max-width:500px) {
+            #calendarPlanTime {
+                flex: 1 1 100%;
+            }
+
+            #calendarPlanForm button[type="submit"] {
+                min-height: 42px;
+            }
+
+            .schedule-item {
+                gap: 7px;
+            }
+        }
     `;
+
     document.head.appendChild(style);
 })();
+
 
 // ================================
 // LANGUAGE TRANSLATIONS
@@ -58,7 +185,7 @@ const translations = {
         keepGoing: "Алхам алхмаар урагшилна",
         yourSchedule: "ТАНЫ ХУВААРЬ",
         myCalendar: "Миний календарь",
-        calendarHint: "Өдрөө сонгоод тухайн өдрийн хуваариа хараарай.",
+        calendarHint: "Өдрөө сонгоод тухайн өдрийн хуваариа хараарай",
         selectedDate: "СОНГОСОН ӨДӨР",
         scheduleForDay: "Тухайн өдрийн хуваарь",
         stayOrganized: "ЭМХ ЦЭГЦТЭЙ БАЙЯ",
@@ -73,8 +200,14 @@ const translations = {
         wellbeing: "ӨӨРИЙГӨӨ АНХАРАХ",
         moodQuestion: "Өнөөдөр сэтгэл санаа ямар байна вэ?",
         chooseMood: "Сэтгэл санаагаа сонгоно уу",
-        dreamBig: "ТОМООР МӨРӨӨД",
-        goalHint: "Том зорилгоо жижиг алхам болгоорой.",
+        moodHappy: "Аз жаргалтай 😊",
+        moodCalm: "Тайван 😌",
+        moodLoved: "Хайр мэдэрч байна 🥰",
+        moodTired: "Ядарсан 😴",
+        moodSad:"Гунигтай 😔",
+        moodStressed: "Стресстэй 😵",
+        dreamBig:"ТОМООР МӨРӨӨД",
+        goalHint:"Том зорилгоо жижиг алхам болгоорой.",
         goalPlaceholder: "Зорилгоо бичнэ үү...",
         noGoals: "Зорилгоо энд нэмээрэй.",
         footer: "Таны амьдрал, таны хэмнэл",
@@ -102,7 +235,7 @@ const translations = {
         goals: "My Goals",
         sidebarQuote: "Your life, your rhythm.",
         personalSpace: "YOUR PERSONAL SPACE",
-        greeting: "Hello! Make today meaningful. ✦",
+        greeting: "Hello! Make today meaningful ",
         subtitle: "Small steps are the beginning of big changes.",
         heroKicker: "WELCOME TO YOUR PERSONAL SPACE",
         heroTitle: "Organize your life one day and one step at a time.",
@@ -172,7 +305,7 @@ const translations = {
         keepGoing: "한 걸음씩 나아가요",
         yourSchedule: "나의 일정",
         myCalendar: "내 캘린더",
-        calendarHint: "날짜를 선택하면 해당 날짜의 일정을 볼 수 있어요.",
+        calendarHint: "날짜를 선택하면 해당 날짜의 일정을 볼 수 있어요",
         selectedDate: "선택한 날짜",
         scheduleForDay: "오늘의 일정",
         stayOrganized: "일정 정리",
@@ -187,6 +320,12 @@ const translations = {
         wellbeing: "나를 돌보기",
         moodQuestion: "오늘 기분은 어떤가요?",
         chooseMood: "기분을 선택하세요",
+        moodHappy: "행복해요 😊",
+        moodCalm: "차분해요 😌",
+        moodLoved: "사랑받는 기분이에요 🥰",
+        moodTired: "피곤해요 😴",
+        moodSad: "슬퍼요 😔",
+        moodStressed: "스트레스 받아요 😵",
         dreamBig: "큰 꿈을 꾸세요",
         goalHint: "큰 목표를 작은 단계로 나눠 보세요.",
         goalPlaceholder: "목표를 입력하세요...",
@@ -206,6 +345,7 @@ const translations = {
         }
     }
 };
+
 
 // ================================
 // DATE SETTINGS
@@ -248,8 +388,6 @@ function formatDate(date, options = {
 // PERSONAL CALENDAR PLANS
 // ================================
 
-// Calendar plans are stored locally in each user's browser.
-// Each visitor sees only the plans saved in their own browser.
 const CALENDAR_STORAGE_KEY = "lifeOSCalendarPlans";
 
 function getCalendarPlans() {
@@ -271,7 +409,6 @@ function saveCalendarPlans(allPlans) {
 // ================================
 
 function renderCalendar() {
-
     const grid = $("#calendarGrid");
 
     grid.innerHTML = "";
@@ -307,9 +444,7 @@ function renderCalendar() {
                 year: "numeric"
             });
 
-    // Weekday headings
     T().days.forEach(day => {
-
         const heading = document.createElement("div");
 
         heading.className = "calendar-day-name";
@@ -318,14 +453,11 @@ function renderCalendar() {
         grid.appendChild(heading);
     });
 
-    // Calendar dates
     for (let i = 0; i < 42; i++) {
-
         let date;
         let outside = false;
 
         if (i < offset) {
-
             date = new Date(
                 displayedYear,
                 displayedMonth - 1,
@@ -333,9 +465,7 @@ function renderCalendar() {
             );
 
             outside = true;
-
         } else if (i >= offset + last) {
-
             date = new Date(
                 displayedYear,
                 displayedMonth + 1,
@@ -343,9 +473,7 @@ function renderCalendar() {
             );
 
             outside = true;
-
         } else {
-
             date = new Date(
                 displayedYear,
                 displayedMonth,
@@ -376,7 +504,6 @@ function renderCalendar() {
         }
 
         button.addEventListener("click", () => {
-
             selectedDate = new Date(date);
 
             displayedYear = date.getFullYear();
@@ -388,12 +515,13 @@ function renderCalendar() {
         grid.appendChild(button);
     }
 }
+
+
 // ================================
 // SELECTED DAY CALENDAR PLANS
 // ================================
 
 function renderSchedule() {
-
     $("#selectedDate").textContent =
         formatDate(selectedDate);
 
@@ -409,61 +537,29 @@ function renderSchedule() {
 
     const items = getSchedule(selectedDate);
 
-    // Create Calendar plan form if it doesn't exist.
     let form = $("#calendarPlanForm");
 
     if (!form) {
-
         form = document.createElement("form");
-
         form.id = "calendarPlanForm";
 
-        form.style.cssText =
-            "display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center;";
-
         const timeInput = document.createElement("input");
-
         timeInput.id = "calendarPlanTime";
         timeInput.type = "text";
-        timeInput.placeholder =
-            language === "ko" ? "시간 (선택)" :
-            language === "en" ? "Time (optional)" :
-            "Цаг (заавал биш)";
-
-        timeInput.style.cssText =
-            "max-width:130px;padding:10px;border:1px solid #ddd;border-radius:10px;";
 
         const nameInput = document.createElement("input");
-
         nameInput.id = "calendarPlanName";
         nameInput.type = "text";
-        nameInput.placeholder =
-            language === "ko" ? "일정 입력..." :
-            language === "en" ? "Add a plan..." :
-            "Төлөвлөгөө бичих...";
-
         nameInput.required = true;
 
-        nameInput.style.cssText =
-            "flex:1;min-width:150px;padding:10px;border:1px solid #ddd;border-radius:10px;";
-
         const addButton = document.createElement("button");
-
         addButton.type = "submit";
-        addButton.textContent =
-            language === "ko" ? "추가" :
-            language === "en" ? "Add" :
-            "Нэмэх";
-
-        addButton.style.cssText =
-            "padding:10px 16px;border:0;border-radius:10px;cursor:pointer;";
 
         form.append(timeInput, nameInput, addButton);
 
         list.parentElement.insertBefore(form, list);
 
         form.addEventListener("submit", event => {
-
             event.preventDefault();
 
             const name = nameInput.value.trim();
@@ -472,7 +568,6 @@ function renderSchedule() {
             if (!name) return;
 
             const allPlans = getCalendarPlans();
-
             const key = dateKey(selectedDate);
 
             allPlans[key] ||= [];
@@ -490,32 +585,28 @@ function renderSchedule() {
 
             renderAll();
         });
-
-    } else {
-
-        // Update text when language changes.
-        const timeInput = $("#calendarPlanTime");
-        const nameInput = $("#calendarPlanName");
-        const addButton = form.querySelector("button[type='submit']");
-
-        timeInput.placeholder =
-            language === "ko" ? "시간 (선택)" :
-            language === "en" ? "Time (optional)" :
-            "Цаг (заавал биш)";
-
-        nameInput.placeholder =
-            language === "ko" ? "일정 입력..." :
-            language === "en" ? "Add a plan..." :
-            "Төлөвлөгөө бичих...";
-
-        addButton.textContent =
-            language === "ko" ? "추가" :
-            language === "en" ? "Add" :
-            "Нэмэх";
     }
 
-    if (!items.length) {
+    const timeInput = $("#calendarPlanTime");
+    const nameInput = $("#calendarPlanName");
+    const addButton = form.querySelector("button[type='submit']");
 
+    timeInput.placeholder =
+        language === "ko" ? "시간 (선택)" :
+        language === "en" ? "Time (optional)" :
+        "Цаг (заавал биш)";
+
+    nameInput.placeholder =
+        language === "ko" ? "일정 입력..." :
+        language === "en" ? "Add a plan..." :
+        "Төлөвлөгөө бичих...";
+
+    addButton.textContent =
+        language === "ko" ? "추가" :
+        language === "en" ? "Add" :
+        "Нэмэх";
+
+    if (!items.length) {
         const li = document.createElement("li");
 
         li.className = "schedule-item";
@@ -531,27 +622,18 @@ function renderSchedule() {
     }
 
     items.forEach(item => {
-
         const li = document.createElement("li");
-
         li.className = "schedule-item";
 
-        li.style.cssText =
-            "display:flex;align-items:center;gap:10px;flex-wrap:wrap;";
-
         const time = document.createElement("span");
-
         time.className = "schedule-time";
         time.textContent = item.time || "";
 
         const description = document.createElement("span");
-
         description.className = "schedule-description";
         description.textContent = item.name;
-        description.style.flex = "1";
 
         const editButton = document.createElement("button");
-
         editButton.type = "button";
 
         editButton.textContent =
@@ -560,44 +642,10 @@ function renderSchedule() {
             "Засах";
 
         editButton.addEventListener("click", () => {
-
-            const newName = prompt(
-                language === "ko" ? "일정 수정:" :
-                language === "en" ? "Edit plan:" :
-                "Төлөвлөгөөг засах:",
-                item.name
-            );
-
-            if (newName === null || !newName.trim()) return;
-
-            const newTime = prompt(
-                language === "ko" ? "시간 수정 (선택):" :
-                language === "en" ? "Edit time (optional):" :
-                "Цагийг засах (заавал биш):",
-                item.time || ""
-            );
-
-            const allPlans = getCalendarPlans();
-
-            const key = dateKey(selectedDate);
-
-            allPlans[key] = (allPlans[key] || []).map(plan =>
-                plan.id === item.id
-                    ? {
-                        ...plan,
-                        name: newName.trim(),
-                        time: (newTime || "").trim()
-                    }
-                    : plan
-            );
-
-            saveCalendarPlans(allPlans);
-
-            renderAll();
+            openPlanEditModal(item);
         });
 
         const deleteButton = document.createElement("button");
-
         deleteButton.type = "button";
         deleteButton.className = "delete-button";
         deleteButton.textContent = "×";
@@ -608,9 +656,7 @@ function renderSchedule() {
             "Устгах";
 
         deleteButton.addEventListener("click", () => {
-
             const allPlans = getCalendarPlans();
-
             const key = dateKey(selectedDate);
 
             allPlans[key] =
@@ -621,14 +667,114 @@ function renderSchedule() {
             }
 
             saveCalendarPlans(allPlans);
-
             renderAll();
         });
 
         li.append(time, description, editButton, deleteButton);
-
         list.appendChild(li);
     });
+}
+
+
+// ================================
+// CUSTOM PLAN EDIT MODAL
+// ================================
+
+function openPlanEditModal(item) {
+    const modal = document.getElementById("planEditModal");
+    const form = document.getElementById("planEditForm");
+    const nameInput = document.getElementById("planModalName");
+    const timeInput = document.getElementById("planModalTime");
+
+    if (!modal || !form || !nameInput || !timeInput) {
+        console.error("Edit modal HTML elements not found.");
+        return;
+    }
+
+    document.getElementById("planModalEyebrow").textContent =
+        language === "ko" ? "일정 수정" :
+        language === "mn" ? "ТӨЛӨВЛӨГӨӨ ЗАСАХ" :
+        "EDIT YOUR PLAN";
+
+    document.getElementById("planModalTitle").textContent =
+        language === "ko" ? "일정을 수정하세요" :
+        language === "mn" ? "Төлөвлөгөөгөө засах" :
+        "Edit your plan";
+
+    document.getElementById("planModalNameLabel").textContent =
+        language === "ko" ? "일정 이름" :
+        language === "mn" ? "Төлөвлөгөөний нэр" :
+        "Plan name";
+
+    document.getElementById("planModalTimeLabel").textContent =
+        language === "ko" ? "시간 (선택)" :
+        language === "mn" ? "Цаг (заавал биш)" :
+        "Time (optional)";
+
+    document.getElementById("planModalCancel").textContent =
+        language === "ko" ? "취소" :
+        language === "mn" ? "Болих" :
+        "Cancel";
+
+    document.getElementById("planModalSave").textContent =
+        language === "ko" ? "저장" :
+        language === "mn" ? "Хадгалах" :
+        "Save changes";
+
+    nameInput.value = item.name || "";
+    timeInput.value = item.time || "";
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    setTimeout(() => nameInput.focus(), 100);
+
+    const closeModal = () => {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("modal-open");
+        form.onsubmit = null;
+    };
+
+    document.getElementById("planModalClose").onclick = closeModal;
+    document.getElementById("planModalCancel").onclick = closeModal;
+
+    modal.onclick = event => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    };
+
+    form.onsubmit = event => {
+        event.preventDefault();
+
+        const newName = nameInput.value.trim();
+        const newTime = timeInput.value.trim();
+
+        if (!newName) {
+            nameInput.focus();
+            return;
+        }
+
+        const allPlans = getCalendarPlans();
+        const key = dateKey(selectedDate);
+
+        allPlans[key] = (allPlans[key] || []).map(plan =>
+            plan.id === item.id
+                ? {
+                    ...plan,
+                    name: newName,
+                    time: newTime
+                }
+                : plan
+        );
+
+        saveCalendarPlans(allPlans);
+
+        closeModal();
+        renderAll();
+    };
 }
 
 
@@ -641,7 +787,6 @@ function getTasks() {
 }
 
 function readStorage(key, fallback) {
-
     try {
         return JSON.parse(localStorage.getItem(key)) ?? fallback;
     } catch {
@@ -650,21 +795,13 @@ function readStorage(key, fallback) {
 }
 
 function saveStorage(key, value) {
-
-    localStorage.setItem(
-        key,
-        JSON.stringify(value)
-    );
+    localStorage.setItem(key, JSON.stringify(value));
 }
 
 function renderTasks() {
-
     const allTasks = getTasks();
-
     const key = dateKey(selectedDate);
-
     const tasks = allTasks[key] || [];
-
     const list = $("#taskList");
 
     list.innerHTML = "";
@@ -679,23 +816,19 @@ function renderTasks() {
     $("#taskEmpty").hidden = tasks.length > 0;
 
     tasks.forEach(task => {
-
         const li = document.createElement("li");
 
         li.className =
             "task-item" + (task.done ? " done" : "");
 
         const label = document.createElement("label");
-
         const checkbox = document.createElement("input");
 
         checkbox.type = "checkbox";
         checkbox.checked = task.done;
 
         checkbox.addEventListener("change", () => {
-
             task.done = checkbox.checked;
-
             allTasks[key] = tasks;
 
             saveStorage("lifeOSTasks", allTasks);
@@ -705,19 +838,15 @@ function renderTasks() {
         });
 
         const text = document.createElement("span");
-
         text.textContent = task.text;
 
         label.append(checkbox, text);
 
-        const deleteButton =
-            document.createElement("button");
-
+        const deleteButton = document.createElement("button");
         deleteButton.className = "delete-button";
         deleteButton.textContent = "×";
 
         deleteButton.addEventListener("click", () => {
-
             allTasks[key] =
                 tasks.filter(item => item.id !== task.id);
 
@@ -728,19 +857,14 @@ function renderTasks() {
         });
 
         li.append(label, deleteButton);
-
         list.appendChild(li);
     });
 }
 
-// Add new task
-
 $("#taskForm").addEventListener("submit", event => {
-
     event.preventDefault();
 
     const input = $("#taskInput");
-
     const text = input.value.trim();
 
     if (!text) {
@@ -749,14 +873,13 @@ $("#taskForm").addEventListener("submit", event => {
     }
 
     const allTasks = getTasks();
-
     const key = dateKey(selectedDate);
 
     allTasks[key] ||= [];
 
     allTasks[key].push({
         id: Date.now() + Math.random(),
-        text: text,
+        text,
         done: false
     });
 
@@ -767,6 +890,8 @@ $("#taskForm").addEventListener("submit", event => {
     renderTasks();
     updateStats();
 });
+
+
 // ================================
 // HABIT TRACKER
 // ================================
@@ -776,30 +901,20 @@ function getHabits() {
 }
 
 function renderHabits() {
-
     const allHabits = getHabits();
-
     const key = dateKey(selectedDate);
-
     const selectedHabits = allHabits[key] || [];
 
     $$("#habitList input").forEach(input => {
-
-        input.checked =
-            selectedHabits.includes(input.value);
+        input.checked = selectedHabits.includes(input.value);
     });
 
     updateStats();
 }
 
-// Save habits
-
 $$("#habitList input").forEach(input => {
-
     input.addEventListener("change", () => {
-
         const allHabits = getHabits();
-
         const key = dateKey(selectedDate);
 
         allHabits[key] =
@@ -812,12 +927,12 @@ $$("#habitList input").forEach(input => {
     });
 });
 
+
 // ================================
 // STATISTICS
 // ================================
 
 function updateStats() {
-
     const tasks =
         getTasks()[dateKey(selectedDate)] || [];
 
@@ -852,8 +967,9 @@ function updateStats() {
     $("#progress").textContent = progress + "%";
 
     $("#habitProgressBar").style.width =
-        (completedHabits / totalHabits * 100) + "%";
+        (totalHabits ? completedHabits / totalHabits * 100 : 0) + "%";
 }
+
 
 // ================================
 // GOALS
@@ -864,9 +980,7 @@ function getGoals() {
 }
 
 function renderGoals() {
-
     const list = $("#goalList");
-
     const items = getGoals();
 
     list.innerHTML = "";
@@ -874,50 +988,36 @@ function renderGoals() {
     $("#goalEmpty").hidden = items.length > 0;
 
     items.forEach(goal => {
-
         const li = document.createElement("li");
-
         li.className = "task-item";
 
         const label = document.createElement("label");
-
         const text = document.createElement("span");
 
         text.textContent = "◎ " + goal.text;
-
         label.appendChild(text);
 
-        const deleteButton =
-            document.createElement("button");
-
+        const deleteButton = document.createElement("button");
         deleteButton.className = "delete-button";
-
         deleteButton.textContent = "×";
 
         deleteButton.addEventListener("click", () => {
-
             const updatedGoals =
                 getGoals().filter(item => item.id !== goal.id);
 
             saveStorage("lifeOSGoals", updatedGoals);
-
             renderGoals();
         });
 
         li.append(label, deleteButton);
-
         list.appendChild(li);
     });
 }
 
-// Add goal
-
 $("#goalForm").addEventListener("submit", event => {
-
     event.preventDefault();
 
     const input = $("#goalInput");
-
     const text = input.value.trim();
 
     if (!text) {
@@ -929,7 +1029,7 @@ $("#goalForm").addEventListener("submit", event => {
 
     allGoals.push({
         id: Date.now() + Math.random(),
-        text: text
+        text
     });
 
     saveStorage("lifeOSGoals", allGoals);
@@ -939,27 +1039,21 @@ $("#goalForm").addEventListener("submit", event => {
     renderGoals();
 });
 
+
 // ================================
 // MOOD DIARY
 // ================================
 
 function loadMood() {
-
     const moods = readStorage("lifeOSMoods", {});
-
     const key = dateKey(selectedDate);
 
-    $("#moodSelect").value =
-        moods[key] || "";
-
+    $("#moodSelect").value = moods[key] || "";
     $("#moodSaved").textContent = "";
 }
 
-
 $("#moodSelect").addEventListener("change", () => {
-
     const moods = readStorage("lifeOSMoods", {});
-
     const key = dateKey(selectedDate);
 
     moods[key] = $("#moodSelect").value;
@@ -972,18 +1066,16 @@ $("#moodSelect").addEventListener("change", () => {
             : "";
 });
 
+
 // ================================
 // LANGUAGE SWITCHER
 // ================================
 
 function applyLanguage() {
-
     document.documentElement.lang = language;
 
     $$("[data-i18n]").forEach(element => {
-
         const key = element.dataset.i18n;
-
         const translation = T()[key];
 
         if (translation !== undefined) {
@@ -992,9 +1084,7 @@ function applyLanguage() {
     });
 
     $$("[data-i18n-placeholder]").forEach(element => {
-
         const key = element.dataset.i18nPlaceholder;
-
         element.placeholder = T()[key];
     });
 
@@ -1006,9 +1096,7 @@ function applyLanguage() {
     renderAll();
 }
 
-
 $("#languageSelect").addEventListener("change", event => {
-
     language = event.target.value;
 
     localStorage.setItem(
@@ -1019,33 +1107,27 @@ $("#languageSelect").addEventListener("change", event => {
     applyLanguage();
 });
 
+
 // ================================
 // MONTH NAVIGATION
 // ================================
 
 $("#prevMonth").addEventListener("click", () => {
-
     displayedMonth--;
 
     if (displayedMonth < 0) {
-
         displayedMonth = 11;
-
         displayedYear--;
     }
 
     renderCalendar();
 });
 
-
 $("#nextMonth").addEventListener("click", () => {
-
     displayedMonth++;
 
     if (displayedMonth > 11) {
-
         displayedMonth = 0;
-
         displayedYear++;
     }
 
@@ -1058,9 +1140,7 @@ $("#nextMonth").addEventListener("click", () => {
 // ================================
 
 $$(".nav-link").forEach(link => {
-
     link.addEventListener("click", () => {
-
         $$(".nav-link").forEach(item => {
             item.classList.remove("active");
         });
@@ -1069,26 +1149,21 @@ $$(".nav-link").forEach(link => {
     });
 });
 
+
 // ================================
 // RENDER EVERYTHING
 // ================================
 
 function renderAll() {
-
     renderCalendar();
-
     renderSchedule();
-
     renderTasks();
-
     renderHabits();
-
     loadMood();
-
     renderGoals();
-
     updateStats();
 }
+
 
 // INITIALIZE
 
